@@ -193,14 +193,15 @@ class AWSConfigService: ObservableObject {
     }
 
     /// Handle file system change events (debounced)
-    private func handleFileChange() {
-        Task { @MainActor in
+    private nonisolated func handleFileChange() {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
             // Cancel existing timer
-            debounceTimer?.invalidate()
+            self.debounceTimer?.invalidate()
 
             // Create new debounce timer
-            debounceTimer = Timer.scheduledTimer(
-                withTimeInterval: debounceInterval,
+            self.debounceTimer = Timer.scheduledTimer(
+                withTimeInterval: self.debounceInterval,
                 repeats: false
             ) { [weak self] _ in
                 guard let self = self else { return }

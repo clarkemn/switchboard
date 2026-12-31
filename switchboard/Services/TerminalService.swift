@@ -91,7 +91,8 @@ class TerminalService {
     /// - Returns: True if Accessibility permissions are granted
     func hasAccessibilityPermissions(prompt: Bool = false) -> Bool {
         if prompt {
-            let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue(): true] as CFDictionary
+            let promptKey = "AXTrustedCheckOptionPrompt" as CFString
+            let options = [promptKey: true] as CFDictionary
             return AXIsProcessTrustedWithOptions(options)
         }
         return AXIsProcessTrusted()

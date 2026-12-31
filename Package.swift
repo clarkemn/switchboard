@@ -1,4 +1,4 @@
-// swift-tools-version:5.9
+// swift-tools-version: 6.0
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -32,15 +32,12 @@ let package = Package(
                 "Views/PreferencesView.swift",
                 "Utilities/AppleScriptTemplates.swift",
                 "Utilities/INIParser.swift"
-            ],
-            swiftSettings: [
-                .unsafeFlags(["-enable-bare-slash-regex"])
             ]
         ),
         .testTarget(
             name: "SwitchboardTests",
             dependencies: ["Switchboard"],
-            path: "Tests",
+            path: "tests",
             exclude: ["Fixtures"],
             sources: [
                 "INIParserTests.swift",

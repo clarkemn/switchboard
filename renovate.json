@@ -2,5 +2,20 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "uses:\\s*SwiftyLab/setup-swift@[^\\s]+\\s+with:\\s+swift-version:\\s*['\"](?<currentValue>[^'\"]+)['\"]"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "swift",
+      "packageNameTemplate": "swiftlang/swift",
+      "extractVersionTemplate": "^swift-(?<version>.+)-RELEASE$"
+    }
   ]
 }

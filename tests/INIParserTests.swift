@@ -95,7 +95,7 @@ final class INIParserTests: XCTestCase {
     }
 
     func testParseSampleConfig() throws {
-        let fixtureURL = URL(fileURLWithPath: #file)
+        let fixtureURL = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .appendingPathComponent("Fixtures")
             .appendingPathComponent("sample-config")
@@ -116,7 +116,7 @@ final class INIParserTests: XCTestCase {
     }
 
     func testParseSampleCredentials() throws {
-        let fixtureURL = URL(fileURLWithPath: #file)
+        let fixtureURL = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .appendingPathComponent("Fixtures")
             .appendingPathComponent("sample-credentials")
